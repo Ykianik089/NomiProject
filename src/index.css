@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  background: var(--input-bg);
+  color: var(--text);
+  transition: border 0.15s;
+}
+
+input:focus {
+  border-color: var(--accent);
+}
+
+/* ===== СВЕТЛАЯ ТЕМА (по умолчанию) ===== */
+:root,
+[data-theme='light'] {
+  --bg: #fafafa;
+  --bg-panel: #ffffff;
+  --bg-header: #1a1a2e;
+  --bg-hover: #f0f0f0;
+  --input-bg: #ffffff;
+
+  --text: #1a1a2e;
+  --text-muted: #888888;
+  --text-header: #ffffff;
+  --text-header-muted: #a0a0b0;
+
+  --accent: #0ABAB5;              /* цвет тиффани */
+  --accent-hover: #08a5a0;
+  --accent-soft: rgba(10, 186, 181, 0.15);
+  --accent-glow: rgba(10, 186, 181, 0.35);
+
+  --border: #e0e0e0;
+  --border-strong: #cccccc;
+}
+
+/* ===== ТЁМНАЯ ТЕМА ===== */
+[data-theme='dark'] {
+  /* Фон и панели — градации серого, чтобы блоки различались */
+  --bg: #0d0d0d;              /* основной фон — почти чёрный */
+  --bg-panel: #1c1c1c;        /* панели и блоки — заметно светлее */
+  --bg-header: #000000;       /* шапка — чистый чёрный */
+  --bg-hover: #262626;
+  --input-bg: #1c1c1c;
+
+  --text: #ffffff;            /* основной текст — белый */
+  --text-muted: #8ba8b8;      /* вторичный текст — светлый голубовато-серый */
+  --text-header: #ffffff;
+  --text-header-muted: #888888;
+
+  --accent: #00E5D0;          /* тиффани-бирюза */
+  --accent-hover: #00c8b6;
+  --accent-soft: rgba(0, 229, 208, 0.18);
+  --accent-glow: rgba(0, 229, 208, 0.5);
+
+  --border: #2a2a2a;
+  --border-strong: #3a3a3a;
+}
+
+/* Плавный переход между темами */
+body,
+header,
+aside,
+main,
+div,
+button,
+a,
+input {
+  transition: background-color 0.2s ease, color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+/* Мультяшный 3D-логотип */
+/* .nomi-logo {
+  font-family: 'Arial Black', 'Impact', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #ffd93d;
+  line-height: 1;
+  user-select: none;
+  text-shadow:
+    -2px -2px 0 var(--bg-header),
+     0   -2px 0 var(--bg-header),
+     2px -2px 0 var(--bg-header),
+    -2px  0   0 var(--bg-header),
+     2px  0   0 var(--bg-header),
+    -2px  2px 0 var(--bg-header),
+     0    2px 0 var(--bg-header),
+     2px  2px 0 var(--bg-header),
+     4px  4px 0 #ff6b9d,
+     6px  6px 0 #c94b7b,
+     8px  8px 12px rgba(0, 0, 0, 0.35);
+} */
+
+
+
+/* ===== Маркер-капля с аватаркой ===== */
+
+.nomi-pin-icon {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: 52px !important;
+  height: 52px !important;
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+
+.nomi-pin-svg {
+  display: block !important;
+  width: 48px !important;
+  height: 60px !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+[data-theme='dark'] .nomi-pin-svg {
+  filter: drop-shadow(0 4px 12px rgba(0, 230, 208, 0.5));
+}
+
+
+
+/* ===== Заголовки ===== */
+
+/* В светлой теме — обычный тёмный текст */
+h1, h2, h3 {
+  color: var(--text);
+}
+
+/* В тёмной теме — светящийся тиффани */
+[data-theme='dark'] h1,
+[data-theme='dark'] h2,
+[data-theme='dark'] h3 {
+  color: var(--accent);
+  text-shadow:
+    0 0 12px var(--accent-glow),
+    0 0 24px rgba(0, 229, 208, 0.25);
+}
+
+/* Обычный текст в тёмной теме — светлый с голубоватым оттенком */
+[data-theme='dark'] p,
+[data-theme='dark'] span,
+[data-theme='dark'] label {
+  color: var(--text);
+}
+
+[data-theme='dark'] p {
+  color: var(--text-muted);
+} 
