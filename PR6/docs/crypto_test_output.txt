@@ -1,0 +1,7 @@
+[OK] X25519 + HKDF-SHA256: session keys match
+[OK] AES-256-GCM: encrypt/decrypt round trip
+[OK] modified ciphertext is rejected (GCM tag)
+[OK] modified header is rejected (AAD)
+[OK] truncated packet is rejected
+[OK] replay window rejects duplicates and stale packets
+[OK] reordered packets and sequence wraparound are handled

@@ -1,0 +1,24 @@
+PCAP: docs/udp_before_after.pcap (13 UDP datagrams; DLT_RAW IPv4)
+=== client ===
+[OK] X25519 handshake; HKDF-SHA256 session key derived
+[OK] reply seq=1 decrypted: (0.0, 0.0, 0.0)
+[OK] reply seq=2 decrypted: (1.0, 0.0, 2.0)
+[OK] reply seq=3 decrypted: (2.0, 0.0, 4.0)
+[OK] reply seq=4 decrypted: (3.0, 0.0, 6.0)
+[OK] reply seq=5 decrypted: (4.0, 0.0, 8.0)
+client exit code: 0
+=== server ===
+Server listening on UDP 9000
+[127.0.0.1:42743] RX type=10 seq=0 bytes=37
+[127.0.0.1:42743] KEY_EXCHANGE_OK (X25519 + HKDF-SHA256)
+[127.0.0.1:42743] RX type=11 seq=1 bytes=45
+[127.0.0.1:42743] MOVEMENT seq=1 (0.0, 0.0, 0.0)
+[127.0.0.1:42743] RX type=11 seq=2 bytes=45
+[127.0.0.1:42743] MOVEMENT seq=2 (1.0, 0.0, 2.0)
+[127.0.0.1:42743] RX type=11 seq=3 bytes=45
+[127.0.0.1:42743] MOVEMENT seq=3 (2.0, 0.0, 4.0)
+[127.0.0.1:42743] RX type=11 seq=4 bytes=45
+[127.0.0.1:42743] MOVEMENT seq=4 (3.0, 0.0, 6.0)
+[127.0.0.1:42743] RX type=11 seq=5 bytes=45
+[127.0.0.1:42743] MOVEMENT seq=5 (4.0, 0.0, 8.0)
+Visual summary: docs/wireshark_comparison.png
